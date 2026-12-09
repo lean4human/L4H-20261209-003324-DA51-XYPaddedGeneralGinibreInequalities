@@ -24,6 +24,30 @@
           "value": "本题检验加入任意满足端点偶性的填充后，XY 模型的广义 Ginibre 不等式是否仍全部成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The p = 1 monomials use empty pair products. At m = 0 the integral is a square. At u = 0 this is the GG expression. If empty sites are admitted, the omitted p = 0 instance has integrand ∏ᵢ(1 + εᵢ) on a singleton and is automatically true.",
+        "correspondence": {
+          "conclusion": "For every allowed choice, the duplicated PGG integral is nonnegative. The original question admits a negative answer via the negation of this positive assertion.",
+          "correspondence": "All pairs, monomial exponents, signs, endpoint parity, normalization of the free measure, duplicated integral and inequality direction match the frozen bilingual reading and Target.lean.",
+          "definitions": "Use the independent O(2)-invariant unit spins and all pair dot products of §1, p. 2. Form natural monomials, require the endpoint parity map of pp. 5–6 to vanish on u, and use two independent copies of the free measure.",
+          "hypotheses": "The number of ordered sites is positive, m is any nonnegative integer, V and u have natural entries, and each sign lies in {−1,1}. Endpoint parity is the condition on u.",
+          "reviewer": "site-review-zVrl3Yb3vSVf70H6vNEiL15NUwruYcSktvRArcQZm4g",
+          "scope": "Problem 2 concerns the complete PGG family for the free XY model. Problem 1 separately asks about (5) for two model families. Problem 3 asks about the exponent of stable determinantal polynomials and then Schwartz distributions. Problem 4 asks about bilinear positivity of actual spin correlations.",
+          "source_statement": "Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2, §4, Problem 2, printed p. 14 (HTML §4 paragraph S4.p3). It asks whether the XY model satisfies the PGG collection of §1, p. 6."
+        },
+        "dependencies": "The frozen source uses Mathlib's AddCircle Fourier and finite product integration imports. The independent build used Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The pinned upstream result has type ¬ claim and the frozen proposition is definitionally equal to claim.",
+        "domains": "Fin p indexes sites, a subtype with i < j indexes all distinct pairs, AddCircle (2π) parametrizes S¹, and Fin m indexes arbitrary natural rows and real ±1 signs.",
+        "evidence": {
+          "audit_sha256": "1f3f84e5c1b368efd3befe82760c9e6d5465f76557a1ef1ac1dda8623f40d588",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3da5bdb5e74a634beeb3dda36f87cc077c7b88861b3530e3a4ef5de270d41a2b"
+        },
+        "nonvacuity": "Zero padding is admissible at every p. At five sites the cycle indicator supplies nonzero even padding and the duplicate negative-sign rows are allowed.",
+        "preparer": "site-publication-a7163fc734eecb5a95dc10bf64297eb21ab60f47",
+        "reviewer": "site-review-zVrl3Yb3vSVf70H6vNEiL15NUwruYcSktvRArcQZm4g",
+        "source_sha256": "6b73b38eef897f77c0a030e50f9146656ecfa653baa15a060b4d896f18885019",
+        "target_digest": "73468415837b802688f91cc809dcbff312cecc99822c77b060efafcf7d93ee7b"
+      },
       "source": {
         "authors": [
           "Abdelmalek Abdesselam"
@@ -34,7 +58,7 @@
         "revision": "a7163fc734eecb5a95dc10bf64297eb21ab60f47",
         "sha256": "6b73b38eef897f77c0a030e50f9146656ecfa653baa15a060b4d896f18885019"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73468415837b802688f91cc809dcbff312cecc99822c77b060efafcf7d93ee7b"
     }
   }
