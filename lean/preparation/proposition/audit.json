@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For p = 1 there are no pairs and every observable monomial is 1. If the empty site set is allowed, the expression there is ∏ᵢ (1 + εᵢ) and is nonnegative.",
+      "clause": "xy-free-model",
+      "conclusion": "The spin coordinates, expectations and observables give exactly the quantities used in the PGG assertion.",
+      "definitions": "An angle modulo 2π gives (cos θ, sin θ). The quotient angle probability is normalized Haar. Rotation and reflection act on it by θ ↦ α ± θ and preserve it, so this parametrizes the unique O(2)-invariant circle probability. The configuration measure is its product. Observable and monomial are the Euclidean dot product and its indicated product of powers.",
+      "dependencies": "Mathlib supplies AddCircle, Real.Angle.cos and sin, normalized Haar, the finite product measure and dotProduct.",
+      "hypotheses": "The model is the free O(2) model on a finite site set. An enumeration identifies the source site set with Fin p. Its ambient lattice and positions enter neither the complete pair set nor the free measure.",
+      "nonvacuity": "Unit-circle spins are defined at every angle and the normalized Haar product is a probability measure for each p.",
+      "quantifiers": "The number p of sites ranges over positive naturals. Every unordered pair of distinct sites is represented once, using the ordered representative with i < j. A monomial uses an arbitrary natural exponent on each pair.",
+      "scope_and_credit": "The configuration space, invariant measure and basic observables are in Abdesselam §1, printed pp. 1–2. Both languages describe this free XY model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choice m = 0 gives an empty product of row factors and the integral is the square of the padded single-copy moment. Rows equal to zero and the all-positive sign vector are permitted.",
+      "clause": "all-rows-and-signs",
+      "conclusion": "The question asks whether nonnegativity holds for every choice in the stated domains, as in the universal Lean proposition.",
+      "definitions": "Fin m indexes the rows, and V i is the i-th multiindex. The real-valued sign vector with the pointwise premise ε i = −1 or ε i = 1 is equivalent to a vector in {−1,1}ᵐ.",
+      "dependencies": "Fin indices present arbitrary finite arrays. Natural powers and the real sign comparison use ordinary Mathlib types.",
+      "hypotheses": "Rows can have any degree and may coincide. The sign premise imposes no restriction on how many entries are negative. The separate evenness premise restricts u by endpoint parity.",
+      "nonvacuity": "For each p and m one can take all entries of V and u equal to zero and every sign equal to one.",
+      "quantifiers": "For each p ≥ 1, m ranges over every natural number. For each m every array V of natural pair exponents and every sign choice ε are allowed. The padding u is independently chosen among natural multiindices on the same pairs.",
+      "scope_and_credit": "The full row and sign quantifiers come from Abdesselam §1, p. 6. Problem 2, p. 14, fixes the XY case while retaining these quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At u = 0 the padding factors are both 1 and the expression is the GG integral. A row of degree zero contributes the constant 1 + εᵢ.",
+      "clause": "duplicated-pgg-integral",
+      "conclusion": "The frozen proposition requires 0 ≤ pgg V ε u, which has the direction of the duplicated display immediately before (2).",
+      "definitions": "pgg uses the product of two copies of the free measure. Its integrand is the product of the same u monomial in each copy and the factors monomial(V i, x) + ε i times monomial(V i, y).",
+      "dependencies": "Mathlib supplies the product measure and real integral. The fixed upstream refutation uses Fourier orthogonality, product integration and exact rational arithmetic.",
+      "hypotheses": "The finite products of powers of continuous bounded pair observables are continuous on the compact configuration space. For fixed parameters the duplicated integrand is bounded and integrable under the probability product measure.",
+      "nonvacuity": "The five-cycle indicator is even, and taking both V rows equal to it and both signs equal to −1 gives an admissible integral with value −45/131072.",
+      "quantifiers": "The integral is evaluated for each admissible p, m, V, ε and u. It integrates two independently sampled full configurations.",
+      "scope_and_credit": "Abdesselam §1, p. 6, defines the duplicated integral. TrureTuring's Blueprint Theorem 1.8 and the pinned Lean result supply the later exact counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero padding is allowed. The indicator of a five-cycle also has even endpoint sums because every site has degree two.",
+      "clause": "endpoint-even-padding",
+      "conclusion": "The implication in the target requires the inequality for exactly the padding admitted by the paper's kernel of ρ.",
+      "definitions": "The homomorphism sums the integer exponents of incident edges at each endpoint and reduces in ZMod 2. The natural padding is cast coordinatewise to ℤ before applying it.",
+      "dependencies": "Lean uses the additive homomorphism into Fin p → ZMod 2. The fixed refutation checks the five-cycle parity as a finite proposition.",
+      "hypotheses": "Each edge contributes one parity bit to each of its two distinct endpoints. The zero vector condition requires a zero sum modulo two at every site.",
+      "nonvacuity": "For any p the zero vector is even. For p = 5 the counterexample uses a nonzero even padding with entries 0 or 1.",
+      "quantifiers": "Evenness is checked at every site for the chosen u, with all incident edge exponents counted.",
+      "scope_and_credit": "The parity map is Abdesselam's O(N) definition in §1, pp. 5–6, specialized to N = 2. The endpoint sums in the English and Chinese statements agree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3da5bdb5e74a634beeb3dda36f87cc077c7b88861b3530e3a4ef5de270d41a2b",
+  "repository": "lean4human/L4H-20261209-003324-DA51-XYPaddedGeneralGinibreInequalities",
+  "reviewer_operation": "site-review-zVrl3Yb3vSVf70H6vNEiL15NUwruYcSktvRArcQZm4g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v2 Problem 2 explicitly fixes the XY or O(2) model and refers to the whole PGG collection. Its defining display on p. 6 combines every natural row matrix, every ±1 sign vector, and every natural padding with zero endpoint parity from pp. 5–6, using the free O(2) law and pair observables of p. 2. The frozen English and Chinese formulations carry these data, including all unordered pairs and the nonnegative duplicated integral. The angle parametrization pushes normalized Haar to the source's unit-circle law. Fin p gives the p sites up to relabeling. The possible empty-site case is automatic, and the empty row family remains in the quantifier. The TrureTuring five-cycle is an admissible witness for the negation of this full universal proposition. Bibliographic attribution retains Abdesselam for the 2022 question, Ginibre for the GG theorem mentioned there, and the TrureTuring contributors for the later refutation.",
+  "source_digest": "6b73b38eef897f77c0a030e50f9146656ecfa653baa15a060b4d896f18885019",
+  "target_id": "proposition"
+}
