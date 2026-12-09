@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p\\ge 1$ be the number of sites, $E_p=\\{(i,j):1\\le i<j\\le p\\}$ the set of all pairs, and $X_p=(S^1)^p$ the space of spin configurations. The free measure $\\mu_p$ is the product of the $O(2)$-invariant probability measure on $S^1$. For $e=(i,j)\\in E_p$, set $\\mathcal O_e(x)=x_i\\cdot x_j$ and write $\\mathcal O(x)^a=\\prod_{e\\in E_p}\\mathcal O_e(x)^{a_e}$ for $a\\in\\mathbb N^{E_p}$.",
+      "id": "xy-free-model",
+      "lean_fragment": "/-- The free O(2) probability measure on p sites (arXiv:2207.07603v2, p. 2).\nThe rotation-invariant probability measure on S¹ is the image of normalized Haar measure\non angles under θ ↦ (cos θ, sin θ); configurations use that angle parametrization. -/\nnoncomputable def AbdesselamXYPGG.freeMeasure (p : ℕ) : Measure (Fin p → AbdesselamXYPGG.Angle) :=\n  Measure.pi (fun _ => (@AddCircle.haarAddCircle (2 * Real.pi) ⟨Real.two_pi_pos⟩ : Measure AbdesselamXYPGG.Angle))\n\n/-- The unit spin θ ↦ (cos θ, sin θ) in the angle convention of the O(2) model. -/\nnoncomputable def AbdesselamXYPGG.spin (θ : AbdesselamXYPGG.Angle) : Fin 2 → ℝ := ![Real.Angle.cos θ, Real.Angle.sin θ]\n\n/-- The basic observable σ_i · σ_j for an unordered pair represented by i < j (p. 2). -/\nnoncomputable def AbdesselamXYPGG.observable {p : ℕ} (x : Fin p → AbdesselamXYPGG.Angle)\n    (e : {e : Fin p × Fin p // e.1 < e.2}) : ℝ :=\n  dotProduct (AbdesselamXYPGG.spin (x e.1.1)) (AbdesselamXYPGG.spin (x e.1.2))\n\n/-- The monomial O(x)^u = ∏_e O_e(x)^(u_e) (p. 2). -/\nnoncomputable def AbdesselamXYPGG.monomial {p : ℕ} (u : {e : Fin p × Fin p // e.1 < e.2} → ℕ)\n    (x : Fin p → AbdesselamXYPGG.Angle) : ℝ :=\n  ∏ e, AbdesselamXYPGG.observable x e ^ u e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following padded general Ginibre (PGG) inequality hold for every $p\\ge 1$, every $m\\ge 0$, every $V\\in\\mathbb N^{m\\times E_p}$, every sign vector $\\varepsilon\\in\\{-1,1\\}^{m}$ and every even padding $u\\in\\mathbb N^{E_p}$?",
+      "id": "all-rows-and-signs",
+      "lean_fragment": "∀ p : ℕ, 0 < p → ∀ (m : ℕ) (V : Fin m → {e : Fin p × Fin p // e.1 < e.2} → ℕ)\n    (ε : Fin m → ℝ) (u : {e : Fin p × Fin p // e.1 < e.2} → ℕ),\n    (∀ i, ε i = -1 ∨ ε i = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\int_{X_p\\times X_p}\n  \\mathcal O(x)^u\\,\\mathcal O(y)^u\n  \\prod_{i=1}^{m}\\left[\\mathcal O(x)^{V_{i*}}+\\varepsilon_i\\mathcal O(y)^{V_{i*}}\\right]\n  \\,d(\\mu_p\\otimes\\mu_p)(x,y)\\ \\ge 0 \\; ?\n$$",
+      "id": "duplicated-pgg-integral",
+      "lean_fragment": "/-- The duplicated padded general Ginibre functional with even padding u (p. 6). -/\nnoncomputable def AbdesselamXYPGG.pgg {p m : ℕ} (V : Fin m → {e : Fin p × Fin p // e.1 < e.2} → ℕ)\n    (ε : Fin m → ℝ)\n    (u : {e : Fin p × Fin p // e.1 < e.2} → ℕ) : ℝ :=\n  ∫ xy : (Fin p → AbdesselamXYPGG.Angle) × (Fin p → AbdesselamXYPGG.Angle),\n    AbdesselamXYPGG.monomial u xy.1 * AbdesselamXYPGG.monomial u xy.2 *\n      (∏ i, (AbdesselamXYPGG.monomial (V i) xy.1 + ε i * AbdesselamXYPGG.monomial (V i) xy.2))\n    ∂(AbdesselamXYPGG.freeMeasure p).prod (AbdesselamXYPGG.freeMeasure p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $V_{i*}$ is the $i$th row, and evenness means $\\sum_{e\\ni v} u_e\\equiv0\\pmod 2$ for every site $v$.",
+      "id": "endpoint-even-padding",
+      "lean_fragment": "AbdesselamXYPGG.parity p (fun e => (u e : ℤ)) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7163fc734eecb5a95dc10bf64297eb21ab60f47",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the entire collection as one universal statement for the free XY measure. A five-site cycle with its edge indicator as the padding and both rows, and both signs negative, gives the value −45/131072.",
+      "credit": "Abdelmalek Abdesselam posed Problem 2 in §4 of arXiv:2207.07603, pp. 14 in v1 and v2 (2022). The reviewed source is v2, with a direct locator at https://arxiv.org/html/2207.07603v2#S4.p3. Ginibre is credited for the unpadded result. The TrureTuring contributors give the later five-cycle refutation in Blueprint Theorem 1.8 and formalize it in XYPaddedGinibreRefutation.result at dd06a8dfa44d985b88bc969d27ca6029e9092e9c.",
+      "motivation": "Ginibre proved the unpadded general inequalities for the XY model. Abdesselam asks whether all of them persist when both copies carry the same monomial with even endpoint parity.",
+      "statement": "Let $p\\ge 1$ be the number of sites, $E_p=\\{(i,j):1\\le i<j\\le p\\}$ the set of all pairs, and $X_p=(S^1)^p$ the space of spin configurations. The free measure $\\mu_p$ is the product of the $O(2)$-invariant probability measure on $S^1$. For $e=(i,j)\\in E_p$, set $\\mathcal O_e(x)=x_i\\cdot x_j$ and write $\\mathcal O(x)^a=\\prod_{e\\in E_p}\\mathcal O_e(x)^{a_e}$ for $a\\in\\mathbb N^{E_p}$.\n\nDoes the following padded general Ginibre (PGG) inequality hold for every $p\\ge 1$, every $m\\ge 0$, every $V\\in\\mathbb N^{m\\times E_p}$, every sign vector $\\varepsilon\\in\\{-1,1\\}^{m}$ and every even padding $u\\in\\mathbb N^{E_p}$?\n\n$$\n\\int_{X_p\\times X_p}\n  \\mathcal O(x)^u\\,\\mathcal O(y)^u\n  \\prod_{i=1}^{m}\\left[\\mathcal O(x)^{V_{i*}}+\\varepsilon_i\\mathcal O(y)^{V_{i*}}\\right]\n  \\,d(\\mu_p\\otimes\\mu_p)(x,y)\\ \\ge 0 \\; ?\n$$\n\nHere $V_{i*}$ is the $i$th row, and evenness means $\\sum_{e\\ni v} u_e\\equiv0\\pmod 2$ for every site $v$.",
+      "title": "Do the padded general Ginibre inequalities hold for the XY model?"
+    },
+    "zh": {
+      "contribution": "冻结命题以自由测度表达 XY 模型的全体带填充广义 Ginibre 不等式。取五个格点组成的环，以环边的指标向量作为填充和两行指数，两个符号均取负，积分精确值为 −45/131072。",
+      "credit": "Abdelmalek Abdesselam 在 arXiv:2207.07603 第 4 节第 14 页提出问题 2，v1 和 v2 均发表于 2022 年。本次核对以 v2 为准，网页原题定位为 https://arxiv.org/html/2207.07603v2#S4.p3。未填充的不等式归于 Ginibre。TrureTuring 贡献者在 Blueprint 定理 1.8 给出后续五环反例，并在提交 dd06a8dfa44d985b88bc969d27ca6029e9092e9c 的 XYPaddedGinibreRefutation.result 中形式化。",
+      "motivation": "Ginibre 证明了 XY 模型的广义不等式。Abdesselam 询问在两份构型各乘上同一个端点偶性的单项式之后，整组不等式是否仍成立。",
+      "statement": "设 $p\\ge 1$ 为格点数，$E_p=\\{(i,j):1\\le i<j\\le p\\}$ 为所有格点对的集合，$X_p=(S^1)^p$ 为自旋构型空间。自由测度 $\\mu_p$ 是单位圆 $S^1$ 上 $O(2)$ 不变概率测度的乘积。对 $e=(i,j)\\in E_p$，令 $\\mathcal O_e(x)=x_i\\cdot x_j$。对 $a\\in\\mathbb N^{E_p}$，记 $\\mathcal O(x)^a=\\prod_{e\\in E_p}\\mathcal O_e(x)^{a_e}$。\n\n对任意 $p\\ge 1$、$m\\ge 0$、$V\\in\\mathbb N^{m\\times E_p}$、符号向量 $\\varepsilon\\in\\{-1,1\\}^{m}$ 和偶填充 $u\\in\\mathbb N^{E_p}$，下列带填充的广义 Ginibre（PGG）不等式是否都成立？\n\n$$\n\\int_{X_p\\times X_p}\n  \\mathcal O(x)^u\\,\\mathcal O(y)^u\n  \\prod_{i=1}^{m}\\left[\\mathcal O(x)^{V_{i*}}+\\varepsilon_i\\mathcal O(y)^{V_{i*}}\\right]\n  \\,d(\\mu_p\\otimes\\mu_p)(x,y)\\ \\ge 0 \\; ?\n$$\n\n其中 $V_{i*}$ 是第 $i$ 行。偶性要求对每个格点 $v$ 都有 $\\sum_{e\\ni v}u_e\\equiv0\\pmod 2$。",
+      "title": "XY 模型是否满足全体带填充的广义 Ginibre 不等式？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-003324-DA51-XYPaddedGeneralGinibreInequalities",
+  "review_scope": {
+    "boundary_cases": "The p = 1 monomials use empty pair products. At m = 0 the integral is a square. At u = 0 this is the GG expression. If empty sites are admitted, the omitted p = 0 instance has integrand ∏ᵢ(1 + εᵢ) on a singleton and is automatically true.",
+    "correspondence": {
+      "conclusion": "For every allowed choice, the duplicated PGG integral is nonnegative. The original question admits a negative answer via the negation of this positive assertion.",
+      "correspondence": "All pairs, monomial exponents, signs, endpoint parity, normalization of the free measure, duplicated integral and inequality direction match the frozen bilingual reading and Target.lean.",
+      "definitions": "Use the independent O(2)-invariant unit spins and all pair dot products of §1, p. 2. Form natural monomials, require the endpoint parity map of pp. 5–6 to vanish on u, and use two independent copies of the free measure.",
+      "hypotheses": "The number of ordered sites is positive, m is any nonnegative integer, V and u have natural entries, and each sign lies in {−1,1}. Endpoint parity is the condition on u.",
+      "reviewer": "site-review-zVrl3Yb3vSVf70H6vNEiL15NUwruYcSktvRArcQZm4g",
+      "scope": "Problem 2 concerns the complete PGG family for the free XY model. Problem 1 separately asks about (5) for two model families. Problem 3 asks about the exponent of stable determinantal polynomials and then Schwartz distributions. Problem 4 asks about bilinear positivity of actual spin correlations.",
+      "source_statement": "Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2, §4, Problem 2, printed p. 14 (HTML §4 paragraph S4.p3). It asks whether the XY model satisfies the PGG collection of §1, p. 6."
+    },
+    "dependencies": "The frozen source uses Mathlib's AddCircle Fourier and finite product integration imports. The independent build used Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The pinned upstream result has type ¬ claim and the frozen proposition is definitionally equal to claim.",
+    "domains": "Fin p indexes sites, a subtype with i < j indexes all distinct pairs, AddCircle (2π) parametrizes S¹, and Fin m indexes arbitrary natural rows and real ±1 signs.",
+    "nonvacuity": "Zero padding is admissible at every p. At five sites the cycle indicator supplies nonzero even padding and the duplicate negative-sign rows are allowed.",
+    "preparer": "site-publication-a7163fc734eecb5a95dc10bf64297eb21ab60f47",
+    "reviewer": "site-review-zVrl3Yb3vSVf70H6vNEiL15NUwruYcSktvRArcQZm4g",
+    "source_sha256": "6b73b38eef897f77c0a030e50f9146656ecfa653baa15a060b4d896f18885019",
+    "target_digest": "73468415837b802688f91cc809dcbff312cecc99822c77b060efafcf7d93ee7b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdelmalek Abdesselam"
+    ],
+    "locator": "arXiv:2207.07603v2, §4, Problem 2, p. 14. Free O(2) model, parity and PGG definitions in §1, pp. 2, 5 and 6.",
+    "path": "README.md",
+    "prior_credit": "Abdesselam poses the question in arXiv:2207.07603v2. TrureTuring contributors give a written five-cycle counterexample in their Blueprint, Theorem 1.8 and commentary, and formalize the refutation of the full universal assertion as XYPaddedGinibreRefutation.result.",
+    "revision": "a7163fc734eecb5a95dc10bf64297eb21ab60f47",
+    "sha256": "6b73b38eef897f77c0a030e50f9146656ecfa653baa15a060b4d896f18885019"
+  },
+  "source_digest": "6b73b38eef897f77c0a030e50f9146656ecfa653baa15a060b4d896f18885019",
+  "sources": {
+    "README.md": {
+      "sha256": "6b73b38eef897f77c0a030e50f9146656ecfa653baa15a060b4d896f18885019"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Fourier.AddCircle\nimport Mathlib.MeasureTheory.Integral.Pi\n\nopen MeasureTheory Finset\n\nabbrev AbdesselamXYPGG.Angle := AddCircle (2 * Real.pi)\n\n/-- The free O(2) probability measure on p sites (arXiv:2207.07603v2, p. 2).\nThe rotation-invariant probability measure on S¹ is the image of normalized Haar measure\non angles under θ ↦ (cos θ, sin θ); configurations use that angle parametrization. -/\nnoncomputable def AbdesselamXYPGG.freeMeasure (p : ℕ) : Measure (Fin p → AbdesselamXYPGG.Angle) :=\n  Measure.pi (fun _ => (@AddCircle.haarAddCircle (2 * Real.pi) ⟨Real.two_pi_pos⟩ : Measure AbdesselamXYPGG.Angle))\n\n/-- The unit spin θ ↦ (cos θ, sin θ) in the angle convention of the O(2) model. -/\nnoncomputable def AbdesselamXYPGG.spin (θ : AbdesselamXYPGG.Angle) : Fin 2 → ℝ := ![Real.Angle.cos θ, Real.Angle.sin θ]\n\n/-- The basic observable σ_i · σ_j for an unordered pair represented by i < j (p. 2). -/\nnoncomputable def AbdesselamXYPGG.observable {p : ℕ} (x : Fin p → AbdesselamXYPGG.Angle)\n    (e : {e : Fin p × Fin p // e.1 < e.2}) : ℝ :=\n  dotProduct (AbdesselamXYPGG.spin (x e.1.1)) (AbdesselamXYPGG.spin (x e.1.2))\n\n/-- The monomial O(x)^u = ∏_e O_e(x)^(u_e) (p. 2). -/\nnoncomputable def AbdesselamXYPGG.monomial {p : ℕ} (u : {e : Fin p × Fin p // e.1 < e.2} → ℕ)\n    (x : Fin p → AbdesselamXYPGG.Angle) : ℝ :=\n  ∏ e, AbdesselamXYPGG.observable x e ^ u e\n\n/-- The O(N) parity homomorphism: each pair has one parity bit at each endpoint (p. 5). -/\ndef AbdesselamXYPGG.parity (p : ℕ) : ({e : Fin p × Fin p // e.1 < e.2} → ℤ) →+ (Fin p → ZMod 2) where\n  toFun a i := ∑ e : {e : Fin p × Fin p // e.1 < e.2}, ((if e.1.1 = i then (a e : ZMod 2) else 0) +\n    (if e.1.2 = i then (a e : ZMod 2) else 0))\n  map_zero' := by ext i; simp\n  map_add' a b := by\n    ext i\n    simp only [Pi.add_apply, Int.cast_add]\n    rw [← Finset.sum_add_distrib]\n    apply Finset.sum_congr rfl\n    intro e he\n    split_ifs <;> ring\n\n/-- The duplicated padded general Ginibre functional with even padding u (p. 6). -/\nnoncomputable def AbdesselamXYPGG.pgg {p m : ℕ} (V : Fin m → {e : Fin p × Fin p // e.1 < e.2} → ℕ)\n    (ε : Fin m → ℝ)\n    (u : {e : Fin p × Fin p // e.1 < e.2} → ℕ) : ℝ :=\n  ∫ xy : (Fin p → AbdesselamXYPGG.Angle) × (Fin p → AbdesselamXYPGG.Angle),\n    AbdesselamXYPGG.monomial u xy.1 * AbdesselamXYPGG.monomial u xy.2 *\n      (∏ i, (AbdesselamXYPGG.monomial (V i) xy.1 + ε i * AbdesselamXYPGG.monomial (V i) xy.2))\n    ∂(AbdesselamXYPGG.freeMeasure p).prod (AbdesselamXYPGG.freeMeasure p)\n\n/-- Abdesselam, arXiv:2207.07603v2, §4 Problem 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, 0 < p → ∀ (m : ℕ) (V : Fin m → {e : Fin p × Fin p // e.1 < e.2} → ℕ)\n    (ε : Fin m → ℝ) (u : {e : Fin p × Fin p // e.1 < e.2} → ℕ),\n    (∀ i, ε i = -1 ∨ ε i = 1) →\n    AbdesselamXYPGG.parity p (fun e => (u e : ℤ)) = 0 → 0 ≤ AbdesselamXYPGG.pgg V ε u\n",
+    "state": "preparing",
+    "target_digest": "73468415837b802688f91cc809dcbff312cecc99822c77b060efafcf7d93ee7b"
+  },
+  "target_id": "proposition"
+}
