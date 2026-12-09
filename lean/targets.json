@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-003324-DA51-XYPaddedGeneralGinibreInequalities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p\\ge 1$ be the number of sites, $E_p=\\{(i,j):1\\le i<j\\le p\\}$ the set of all pairs, and $X_p=(S^1)^p$ the space of spin configurations. The free measure $\\mu_p$ is the product of the $O(2)$-invariant probability measure on $S^1$. For $e=(i,j)\\in E_p$, set $\\mathcal O_e(x)=x_i\\cdot x_j$ and write $\\mathcal O(x)^a=\\prod_{e\\in E_p}\\mathcal O_e(x)^{a_e}$ for $a\\in\\mathbb N^{E_p}$.\n\nDoes the following padded general Ginibre (PGG) inequality hold for every $p\\ge 1$, every $m\\ge 0$, every $V\\in\\mathbb N^{m\\times E_p}$, every sign vector $\\varepsilon\\in\\{-1,1\\}^{m}$ and every even padding $u\\in\\mathbb N^{E_p}$?\n\n$$\n\\int_{X_p\\times X_p}\n  \\mathcal O(x)^u\\,\\mathcal O(y)^u\n  \\prod_{i=1}^{m}\\left[\\mathcal O(x)^{V_{i*}}+\\varepsilon_i\\mathcal O(y)^{V_{i*}}\\right]\n  \\,d(\\mu_p\\otimes\\mu_p)(x,y)\\ \\ge 0 \\; ?\n$$\n\nHere $V_{i*}$ is the $i$th row, and evenness means $\\sum_{e\\ni v} u_e\\equiv0\\pmod 2$ for every site $v$.",
+          "title": "Do the padded general Ginibre inequalities hold for the XY model?",
+          "value": "The question asks whether inserting an arbitrary even padding preserves all of the Ginibre inequalities for the XY model."
+        },
+        "zh": {
+          "statement": "设 $p\\ge 1$ 为格点数，$E_p=\\{(i,j):1\\le i<j\\le p\\}$ 为所有格点对的集合，$X_p=(S^1)^p$ 为自旋构型空间。自由测度 $\\mu_p$ 是单位圆 $S^1$ 上 $O(2)$ 不变概率测度的乘积。对 $e=(i,j)\\in E_p$，令 $\\mathcal O_e(x)=x_i\\cdot x_j$。对 $a\\in\\mathbb N^{E_p}$，记 $\\mathcal O(x)^a=\\prod_{e\\in E_p}\\mathcal O_e(x)^{a_e}$。\n\n对任意 $p\\ge 1$、$m\\ge 0$、$V\\in\\mathbb N^{m\\times E_p}$、符号向量 $\\varepsilon\\in\\{-1,1\\}^{m}$ 和偶填充 $u\\in\\mathbb N^{E_p}$，下列带填充的广义 Ginibre（PGG）不等式是否都成立？\n\n$$\n\\int_{X_p\\times X_p}\n  \\mathcal O(x)^u\\,\\mathcal O(y)^u\n  \\prod_{i=1}^{m}\\left[\\mathcal O(x)^{V_{i*}}+\\varepsilon_i\\mathcal O(y)^{V_{i*}}\\right]\n  \\,d(\\mu_p\\otimes\\mu_p)(x,y)\\ \\ge 0 \\; ?\n$$\n\n其中 $V_{i*}$ 是第 $i$ 行。偶性要求对每个格点 $v$ 都有 $\\sum_{e\\ni v}u_e\\equiv0\\pmod 2$。",
+          "title": "XY 模型是否满足全体带填充的广义 Ginibre 不等式？",
+          "value": "本题检验加入任意满足端点偶性的填充后，XY 模型的广义 Ginibre 不等式是否仍全部成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdelmalek Abdesselam"
+        ],
+        "locator": "arXiv:2207.07603v2, §4, Problem 2, p. 14. Free O(2) model, parity and PGG definitions in §1, pp. 2, 5 and 6.",
+        "path": "README.md",
+        "prior_credit": "Abdesselam poses the question in arXiv:2207.07603v2. TrureTuring contributors give a written five-cycle counterexample in their Blueprint, Theorem 1.8 and commentary, and formalize the refutation of the full universal assertion as XYPaddedGinibreRefutation.result.",
+        "revision": "a7163fc734eecb5a95dc10bf64297eb21ab60f47",
+        "sha256": "6b73b38eef897f77c0a030e50f9146656ecfa653baa15a060b4d896f18885019"
+      },
+      "state": "preparing",
+      "target_digest": "73468415837b802688f91cc809dcbff312cecc99822c77b060efafcf7d93ee7b"
+    }
+  }
 }
